@@ -105,6 +105,7 @@ New posts are added weekly: see `research/weekly-post-runbook.md` and
 - stocked-trout-fishing-with-powerbait
 - ice-fishing-for-beginners
 - fishing-gifts-for-beginners
+- american-made-fishing-gifts
 
 ## Regulations
 Saltwater and salmon fishing are heavily regulated, and the rules change often. Never state a
