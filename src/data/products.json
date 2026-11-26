@@ -628,5 +628,23 @@
     "kind": "Bank rod holders",
     "origin": "unknown",
     "originNote": ""
+  },
+  {
+    "id": "smithwick-rattlin-rogue",
+    "name": "Smithwick Suspending Rattlin' Rogue",
+    "brand": "Smithwick",
+    "asin": "B000676U4C",
+    "kind": "Suspending jerkbait",
+    "origin": "unknown",
+    "originNote": ""
+  },
+  {
+    "id": "strike-king-bitsy-bug",
+    "name": "Strike King Bitsy Bug Mini Jig",
+    "brand": "Strike King",
+    "asin": "B0000AUXIX",
+    "kind": "Finesse jig",
+    "origin": "unknown",
+    "originNote": ""
   }
 ]
