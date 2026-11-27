@@ -6,12 +6,7 @@
  * Privacy: the ZIP code stays in the browser. Lookups load a small file from this
  * site (/data/zip/<first 3 digits>.json). NOAA only receives a station ID.
  */
-import * as SunCalcModule from 'suncalc';
-
-// suncalc is an old CommonJS/UMD module; depending on the bundler it arrives as the
-// namespace itself or under .default.
-const SunCalc: typeof import('suncalc') =
-  ((SunCalcModule as unknown as { default?: typeof import('suncalc') }).default ?? SunCalcModule) as typeof import('suncalc');
+import { getMoonIllumination, getMoonTimes, getTimes } from 'suncalc';
 
 export interface Place {
   zip: string;
@@ -165,46 +160,36 @@ export async function fetchTides(stationId: string, from: number, to: number): P
  * Minor periods: 1 hour centered on moonrise and moonset.
  */
 export function solunarDay(y: number, m: number, d: number, lat: number, lng: number): SolunarDay {
-  const t0 = new Date(y, m - 1, d).getTime();
-  const t1 = new Date(y, m - 1, d + 1).getTime();
-  const sun = SunCalc.getTimes(new Date(y, m - 1, d, 12), lat, lng);
-  const moon = SunCalc.getMoonTimes(new Date(y, m - 1, d), lat, lng);
-
-  const step = 2 * 60000;
-  const alt = (t: number) => SunCalc.getMoonPosition(new Date(t), lat, lng).altitude;
-  const over: number[] = [];
-  const under: number[] = [];
-  let a0 = alt(t0 - 2 * step);
-  let a1 = alt(t0 - step);
-  for (let t = t0; t <= t1 + step; t += step) {
-    const a2 = alt(t);
-    const mid = t - step;
-    if (mid >= t0 && mid < t1) {
-      if (a1 > a0 && a1 >= a2) over.push(mid);
-      if (a1 < a0 && a1 <= a2) under.push(mid);
-    }
-    a0 = a1;
-    a1 = a2;
-  }
+  // suncalc 2.x: with a UTC offset it returns events for exactly that local calendar day.
+  const noon = new Date(y, m - 1, d, 12);
+  const offset = -noon.getTimezoneOffset();
+  const sun = getTimes(noon, lat, lng, 0, offset);
+  const moon = getMoonTimes(noon, lat, lng, offset) as {
+    rise?: Date;
+    set?: Date;
+    transit?: Date;
+    lowerTransit?: Date;
+  };
+  const valid = (x: Date | null | undefined) => (x && !Number.isNaN(x.getTime()) ? x.getTime() : undefined);
 
   const H = 3600000;
-  const periods: Period[] = [
-    ...over.map((c) => ({ kind: 'major' as const, label: 'Moon overhead', start: c - H, end: c + H })),
-    ...under.map((c) => ({ kind: 'major' as const, label: 'Moon underfoot', start: c - H, end: c + H })),
-  ];
-  const valid = (x: Date | undefined) => (x && !Number.isNaN(x.getTime()) ? x.getTime() : undefined);
+  const periods: Period[] = [];
+  const over = valid(moon.transit);
+  const under = valid(moon.lowerTransit);
   const rise = valid(moon.rise);
   const set = valid(moon.set);
-  if (rise) periods.push({ kind: 'minor', label: 'Moonrise', start: rise - H / 2, end: rise + H / 2 });
-  if (set) periods.push({ kind: 'minor', label: 'Moonset', start: set - H / 2, end: set + H / 2 });
-  periods.sort((a, b) => a.start - b.start);
+  if (over !== undefined) periods.push({ kind: 'major', label: 'Moon overhead', start: over - H, end: over + H });
+  if (under !== undefined) periods.push({ kind: 'major', label: 'Moon underfoot', start: under - H, end: under + H });
+  if (rise !== undefined) periods.push({ kind: 'minor', label: 'Moonrise', start: rise - H / 2, end: rise + H / 2 });
+  if (set !== undefined) periods.push({ kind: 'minor', label: 'Moonset', start: set - H / 2, end: set + H / 2 });
+  periods.sort((p, q) => p.start - q.start);
 
   return {
     sunrise: valid(sun.sunrise),
     sunset: valid(sun.sunset),
     moonrise: rise,
     moonset: set,
-    illumination: SunCalc.getMoonIllumination(new Date(y, m - 1, d, 12)).fraction,
+    illumination: getMoonIllumination(noon).fraction,
     periods,
   };
 }
