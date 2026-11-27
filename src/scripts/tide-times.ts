@@ -115,10 +115,11 @@ function init(root: HTMLElement) {
           (r ? `<span class="tide-day-b" title="Moon rating: ${RATING_LABELS[r.rating]}">${bobbersHtml(r.rating)}</span>` : '') +
           `</div><ul class="tide-list">${list || '<li>No tide changes listed.</li>'}</ul></div>`;
       }
-      const miles = st.miles < 1 ? 'under 1' : String(Math.round(st.miles));
+      const n = Math.round(st.miles);
+      const miles = st.miles < 1 ? 'under 1 mile' : `${n} mile${n === 1 ? '' : 's'}`;
       out.innerHTML =
         `<div class="tide-station"><h2>${esc(st.name)}${st.state ? `, ${esc(st.state)}` : ''}</h2>` +
-        `<p class="small">Nearest NOAA tide station to ZIP ${esc(zip)}, ${miles} miles away. Times in ${tzName()}. ` +
+        `<p class="small">Nearest NOAA tide station to ZIP ${esc(zip)}, ${miles} away. Times in ${tzName()}. ` +
         `<a href="${noaaStationUrl(st.id)}" rel="noopener" target="_blank">Station page on NOAA</a> · ` +
         `<a href="/best-fishing-times/">Moon calendar</a></p></div>` +
         `<div class="tide-chart-wrap">${chart(tides, starts)}</div><p class="tide-chart-hint">Swipe the chart to see the whole week.</p>` +

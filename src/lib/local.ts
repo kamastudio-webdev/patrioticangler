@@ -151,7 +151,7 @@ export async function fetchTides(stationId: string, from: number, to: number): P
       const [h, mi] = time.split(':').map(Number);
       return { t: Date.UTC(Y, M - 1, D, h, mi), type: (p.type === 'H' ? 'H' : 'L') as 'H' | 'L', ft: Number(p.v) };
     })
-    .filter((x) => x.t >= from - 12 * 3600000 && x.t <= to + 12 * 3600000);
+    .filter((x) => x.t >= from - 36 * 3600000 && x.t <= to + 36 * 3600000);
 }
 
 /**
