@@ -9,7 +9,7 @@ import json, re, sys, pathlib
 repo = pathlib.Path(sys.argv[1])
 products = {p["id"]: p for p in json.loads((repo / "src/data/products.json").read_text())}
 slugs = {p.stem for p in (repo / "src/content/posts").glob("*.mdx")}
-static = {"how-to", "gear", "made-in-usa", "about", "contact", "affiliate-disclosure", "privacy", "fishing", "guides"}
+static = {"how-to", "gear", "made-in-usa", "about", "contact", "affiliate-disclosure", "privacy", "fishing", "guides", "best-fishing-times", "tide-times"}
 hubs = {"bass", "crappie-panfish", "catfish", "trout-salmon", "pike-walleye", "ice", "inshore", "offshore"}
 static |= {f"fishing/{h}" for h in hubs}
 only = set(sys.argv[2:])
@@ -40,7 +40,7 @@ for f in sorted((repo / "src/content/posts").glob("*.mdx")):
             issues.append(f"phrase '{m.group(0)}': ...{ctx}...")
     for link in re.findall(r"\]\((/[^)#]*)\)", body):
         s = link.strip("/")
-        if s and s not in slugs and s not in static:
+        if s and s not in slugs and s not in static and not re.fullmatch(r"best-fishing-times/[a-z]+-\d{4}", s):
             issues.append(f"broken link {link}")
     # Made in USA mentions: list sentences so a human can check them
     usa = [m.group(0) for m in re.finditer(r"[^.\n]*(?:made in (?:the )?(?:usa|u\.s\.|america|united states)|american-made|assembled in)[^.\n]*", body, re.I)]

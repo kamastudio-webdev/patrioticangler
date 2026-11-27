@@ -75,7 +75,9 @@ featured: false
 
 Link to other posts on the site with plain markdown links to `/<slug>/`, only to
 posts that exist in `src/content/posts/` (the list below should match it). Hub pages
-are `/fishing/<hub>/`.
+are `/fishing/<hub>/`. Tools you can link to where they help: `/best-fishing-times/`
+(moon calendar with solunar times; month pages like `/best-fishing-times/march-2027/`)
+and `/tide-times/` (7-day tides by ZIP code, useful in saltwater posts).
 
 New posts are added weekly: see `research/weekly-post-runbook.md` and
 `research/post-queue.md`.

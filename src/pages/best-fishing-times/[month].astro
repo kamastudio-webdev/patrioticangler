@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import FishingCalendar from '../../components/FishingCalendar.astro';
+import MonthLinks from '../../components/MonthLinks.astro';
+import { calendarMonths, calendarPhases } from '../../lib/moon-phases';
+import { DEFAULT_TZ, bestDaysSentence, monthDays, monthLabel, monthSlug, type MonthRef } from '../../lib/moon';
+
+export function getStaticPaths() {
+  return calendarMonths().map((ref) => ({ params: { month: monthSlug(ref) }, props: { ref } }));
+}
+
+const { ref } = Astro.props as { ref: MonthRef };
+const phases = calendarPhases();
+const months = calendarMonths();
+const days = monthDays(ref, phases, DEFAULT_TZ);
+const sentence = bestDaysSentence(ref, days, phases, DEFAULT_TZ);
+const label = monthLabel(ref);
+---
+
+<Base
+  title={`Best Fishing Days in ${label}: Moon Calendar`}
+  description={`${sentence} Every day rated 1 to 5 bobbers, with sun, moon and tide times for your ZIP code.`}
+>
+  <div class="wrap bt-page">
+    <p class="crumb"><a href="/best-fishing-times/">Best fishing times</a> / {label}</p>
+    <h1>Best fishing days: {label}</h1>
+    <p class="lede">{sentence} Tap a day and add your ZIP code for that day's feeding times and tides.</p>
+
+    <FishingCalendar phases={phases} months={months} initial={ref} />
+
+    <div class="bt-prose">
+      <h2>How the ratings work</h2>
+      <p>
+        Days are rated by the moon: 5 bobbers on new and full moon days, 4 for the two days on either side, and fewer as
+        the moon moves toward the quarters. The moon is one factor among many. Weather, water temperature and time of day
+        matter more. <a href="/best-fishing-times/">Read how the ratings work and what the research says</a>, or check <a href="/tide-times/">tide times</a> for the next 7 days.
+      </p>
+      <h2>Other months</h2>
+      <MonthLinks months={months} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .bt-page {
+    padding-top: clamp(2rem, 6vw, 3.5rem);
+  }
+  .crumb {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0 0 0.5rem;
+  }
+  .lede {
+    font-size: 1.22rem;
+    max-width: 60ch;
+    margin: 1rem 0 0;
+  }
+  .bt-prose {
+    max-width: var(--measure);
+    margin-top: 3rem;
+  }
+  .bt-prose h2 {
+    margin: 2.4rem 0 0.8rem;
+  }
+</style>

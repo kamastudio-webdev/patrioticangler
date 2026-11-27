@@ -1,0 +1,26 @@
+---
+/** ZIP code box shared by Best Fishing Times and Tide Times. The script that uses it handles submit. */
+interface Props {
+  button?: string;
+}
+const { button = 'Show times' } = Astro.props;
+---
+
+<form class="zip-form" data-zip-form novalidate>
+  <label for="zip-input">ZIP code</label>
+  <div class="zip-row">
+    <input
+      id="zip-input"
+      name="zip"
+      type="text"
+      inputmode="numeric"
+      autocomplete="postal-code"
+      maxlength="5"
+      pattern="[0-9]{5}"
+      placeholder="e.g. 33764"
+      data-zip-input
+    />
+    <button type="submit" class="zip-btn">{button}</button>
+  </div>
+  <p class="zip-msg small" data-zip-msg role="status"></p>
+</form>

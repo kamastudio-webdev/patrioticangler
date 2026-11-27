@@ -1,0 +1,49 @@
+---
+import { MONTH_NAMES, monthPath, type MonthRef } from '../lib/moon';
+
+interface Props {
+  months: MonthRef[];
+}
+const { months } = Astro.props;
+const years = [...new Set(months.map((m) => m.y))];
+---
+
+<div class="month-links">
+  {
+    years.map((y) => (
+      <div>
+        <h3>{y}</h3>
+        <ul>
+          {months
+            .filter((m) => m.y === y)
+            .map((m) => (
+              <li>
+                <a href={monthPath(m)}>{MONTH_NAMES[m.m - 1]}</a>
+              </li>
+            ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .month-links {
+    display: grid;
+    gap: 1rem 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+  .month-links h3 {
+    font-size: 1.3rem;
+    margin: 0 0 0.3rem;
+  }
+  .month-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    columns: 2;
+  }
+  .month-links li {
+    margin: 0 0 0.25rem;
+  }
+</style>

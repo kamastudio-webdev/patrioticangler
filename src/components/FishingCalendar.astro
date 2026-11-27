@@ -1,0 +1,103 @@
+---
+/**
+ * Moon-based best fishing days calendar with a "your spot" panel.
+ * The build renders the month in Eastern time; the browser script then
+ * re-renders it in the visitor's own time zone (and, on the main page,
+ * switches to the visitor's current month).
+ */
+import '../styles/fishing-tools.css';
+import BobberSymbol from './BobberSymbol.astro';
+import ZipForm from './ZipForm.astro';
+import {
+  DEFAULT_TZ,
+  RATING_LABELS,
+  RATING_RULES,
+  bobbersHtml,
+  monthDays,
+  monthIndex,
+  monthLabel,
+  monthPath,
+  renderGrid,
+  renderSummary,
+  type MonthRef,
+  type Phase,
+  type Rating,
+} from '../lib/moon';
+
+interface Props {
+  phases: Phase[];
+  months: MonthRef[];
+  initial: MonthRef;
+  /** Main page: open on the visitor's current month. */
+  followCurrent?: boolean;
+}
+
+const { phases, months, initial, followCurrent = false } = Astro.props;
+const days = monthDays(initial, phases, DEFAULT_TZ);
+const idx = months.findIndex((m) => monthIndex(m) === monthIndex(initial));
+const prev = months[idx - 1];
+const next = months[idx + 1];
+const config = { phases, months, initial, followCurrent, tz: DEFAULT_TZ };
+const ratings: Rating[] = [5, 4, 3, 2, 1];
+---
+
+<BobberSymbol />
+<section class="fishcal" data-fishcal aria-label="Best fishing days calendar">
+  <div class="fc-main">
+    <div class="fc-head">
+      <a class="fc-nav" data-nav="-1" href={prev ? monthPath(prev) : undefined} aria-disabled={prev ? undefined : 'true'}>
+        <span aria-hidden="true">‹</span><span class="fc-nav-label">{prev ? monthLabel(prev) : ''}</span>
+      </a>
+      <h2 class="fc-title" data-title aria-live="polite">{monthLabel(initial)}</h2>
+      <a class="fc-nav fc-next" data-nav="1" href={next ? monthPath(next) : undefined} aria-disabled={next ? undefined : 'true'}>
+        <span class="fc-nav-label">{next ? monthLabel(next) : ''}</span><span aria-hidden="true">›</span>
+      </a>
+    </div>
+    <div class="fc-picker">
+      <label for="fc-month">Jump to a month</label>
+      <select id="fc-month" data-picker>
+        {
+          months.map((m) => (
+            <option value={monthIndex(m)} selected={monthIndex(m) === monthIndex(initial)}>
+              {monthLabel(m)}
+            </option>
+          ))
+        }
+      </select>
+    </div>
+    <div data-grid set:html={renderGrid(initial, days)} />
+    <p class="fc-tz" data-tz>Dates are in Eastern time.</p>
+  </div>
+
+  <ul class="fc-legend" aria-label="What the bobbers mean">
+    {
+      ratings.map((r) => (
+        <li>
+          <span class="fc-legend-b" set:html={bobbersHtml(r)} />
+          <span>
+            <strong>{RATING_LABELS[r]}:</strong> {RATING_RULES[r]}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <aside class="fc-side" aria-label="Day details">
+    <div class="fc-day" data-day-info aria-live="polite">
+      <p class="fc-day-hint">Tap any day on the calendar to see its rating.</p>
+    </div>
+    <div class="fc-local-box">
+      <h3>Times for your spot</h3>
+      <p class="small">Enter a ZIP code to see sunrise, the moon's feeding times and, near the coast, the tides for the day you pick.</p>
+      <ZipForm />
+      <div data-local aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <div class="fc-summary" data-summary set:html={renderSummary(initial, days, phases, DEFAULT_TZ)} />
+  <script type="application/json" data-config set:html={JSON.stringify(config)} />
+</section>
+
+<script>
+  import '../scripts/fishing-calendar';
+</script>

@@ -1,0 +1,137 @@
+---
+import Base from '../../layouts/Base.astro';
+import FishingCalendar from '../../components/FishingCalendar.astro';
+import MonthLinks from '../../components/MonthLinks.astro';
+import { buildMonth, calendarMonths, calendarPhases } from '../../lib/moon-phases';
+
+const phases = calendarPhases();
+const months = calendarMonths();
+const initial = buildMonth();
+---
+
+<Base
+  title="Best Fishing Times and Days: Moon Fishing Calendar"
+  description="A free moon fishing calendar: every day rated 1 to 5 bobbers by moon phase, plus sunrise, solunar feeding times and tides for your ZIP code."
+>
+  <div class="wrap bt-page">
+    <h1>Best fishing times</h1>
+    <p class="lede">
+      Every day gets 1 to 5 bobbers based on the moon. New moon and full moon days rate best. Tap a day, then add your
+      ZIP code to see that day's sunrise, the moon's feeding times and the tides.
+    </p>
+
+    <FishingCalendar phases={phases} months={months} initial={initial} followCurrent />
+
+    <div class="bt-prose">
+      <h2>How the bobber ratings work</h2>
+      <p>
+        The ratings follow the moon-phase scale used by the <a href="https://almanac.com/Best-Fishing" rel="noopener" target="_blank">Old Farmer's Almanac fishing calendar</a>,
+        stretched to five levels:
+      </p>
+      <ul>
+        <li><strong>5 bobbers:</strong> the day of a new moon or full moon.</li>
+        <li><strong>4 bobbers:</strong> 1 to 2 days before or after a new or full moon.</li>
+        <li><strong>3 bobbers:</strong> 3 days from a new or full moon, and the first and last quarter moon days.</li>
+        <li><strong>2 bobbers:</strong> 1 to 2 days on either side of a quarter moon.</li>
+        <li><strong>1 bobber:</strong> the days in between.</li>
+      </ul>
+      <p>
+        The calendar uses your device's time zone, so a full moon that lands just after midnight shows on the right day
+        where you live.
+      </p>
+
+      <h2>Why the new moon and full moon?</h2>
+      <p>
+        At a new moon and a full moon, the sun and moon line up with the earth. Their pull adds together and makes the
+        biggest tides of the month, called spring tides. Bigger tides mean stronger currents, and moving water moves bait.
+        That's why saltwater anglers watch the moon closely.
+      </p>
+      <p>
+        Freshwater anglers use the moon too. In 1926 an outdoorsman named John Alden Knight put together what he called
+        solunar theory: fish feed harder at certain times each day, set by the moon. His tables mark two kinds of windows:
+      </p>
+      <ul>
+        <li><strong>Major periods</strong> (about 2 hours): when the moon is straight overhead or straight underfoot.</li>
+        <li><strong>Minor periods</strong> (about 1 hour): moonrise and moonset.</li>
+      </ul>
+      <p>Enter your ZIP code above and these windows show up for the day you pick.</p>
+
+      <h2>Does fishing by the moon really work?</h2>
+      <p>The honest answer: a little, for some fish, and the moon is never the whole story.</p>
+      <ul>
+        <li>
+          A study of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4037224/" rel="noopener" target="_blank">nearly 342,000 angler-caught muskies</a> found more were caught around the new and full moon. Fishing only on the peak moon day would catch about 5%
+          more, with a bigger effect on large fish.
+        </li>
+        <li>
+          The same paper notes that a study of pike in a German lake found the same new and full moon bump, but time of day,
+          fishing pressure and water temperature mattered more.
+        </li>
+        <li>
+          A <a href="https://link.springer.com/article/10.1007/s42452-023-05379-8" rel="noopener" target="_blank">2023 study</a> found no link between fishing success and moon phase or solunar calendars.
+        </li>
+      </ul>
+      <p>
+        So use the calendar to choose between days when you have a choice. Then let the basics decide your trip: fish early
+        and late in the day, watch for a stable stretch of weather, follow water temperature through the seasons and, in
+        saltwater, fish a moving tide. The best day to go fishing is still the day you can go.
+      </p>
+
+      <h2>How to use it on the water</h2>
+      <ol>
+        <li>Look for the 4 and 5 bobber days in the weeks you can fish.</li>
+        <li>Tap the day and enter your ZIP code to see sunrise, sunset and the major and minor periods.</li>
+        <li>Plan to be fishing during a major period that falls near sunrise or sunset. That overlap is the window most solunar fans look for.</li>
+        <li>On the coast, check the tides too. Most inshore fish bite best while the water is moving, in the hours between high and low tide. See <a href="/tide-times/">tide times</a> for 7 days at once.</li>
+      </ol>
+
+      <h2>Common questions</h2>
+      <h3>What time zone does the calendar use?</h3>
+      <p>Your device's time zone. Sun, moon and tide times for a ZIP code are also shown in your device's time zone.</p>
+      <h3>Is fishing good at night during a full moon?</h3>
+      <p>
+        It can be. A bright moon lets fish like striped bass, walleye and snook see and hunt after dark, and many anglers
+        fish full moon nights on purpose. Wear a life jacket, bring a light, and know the water before you fish it at night.
+      </p>
+      <h3>Where does the data come from?</h3>
+      <p>
+        Moon phases are calculated with <a href="https://github.com/cosinekitty/astronomy" rel="noopener" target="_blank">Astronomy Engine</a> and checked against the <a href="https://aa.usno.navy.mil/data/MoonPhases" rel="noopener" target="_blank">U.S. Naval Observatory</a>.
+        Tides are NOAA predictions from <a href="https://tidesandcurrents.noaa.gov/" rel="noopener" target="_blank">Tides &amp; Currents</a>.
+        ZIP code locations come from the U.S. Census Bureau's 2025 ZIP code area list. Sun and moon rise times are
+        calculated for the center of the ZIP code area, so they can be off by a minute or two where you are.
+      </p>
+
+      <h2>Every month</h2>
+      <MonthLinks months={months} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .bt-page {
+    padding-top: clamp(2rem, 6vw, 3.5rem);
+  }
+  .lede {
+    font-size: 1.22rem;
+    max-width: 60ch;
+    margin: 1rem 0 0;
+  }
+  .bt-prose {
+    max-width: var(--measure);
+    margin-top: 3rem;
+  }
+  .bt-prose h2 {
+    margin: 2.4rem 0 0.8rem;
+  }
+  .bt-prose h3 {
+    margin: 1.4rem 0 0.4rem;
+    font-size: 1.35rem;
+  }
+  .bt-prose ul,
+  .bt-prose ol {
+    padding-left: 1.4rem;
+  }
+  .bt-prose li {
+    margin-bottom: 0.45em;
+  }
+</style>

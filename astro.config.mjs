@@ -8,7 +8,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/thanks/'),
+      filter: (page) => !page.includes('/thanks/') && !page.includes('/data/'),
     }),
   ],
 });

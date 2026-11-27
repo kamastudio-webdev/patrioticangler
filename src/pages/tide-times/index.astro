@@ -1,0 +1,102 @@
+---
+import '../../styles/fishing-tools.css';
+import Base from '../../layouts/Base.astro';
+import BobberSymbol from '../../components/BobberSymbol.astro';
+import ZipForm from '../../components/ZipForm.astro';
+import { calendarMonths, calendarPhases } from '../../lib/moon-phases';
+
+const config = { phases: calendarPhases(), months: calendarMonths() };
+---
+
+<Base
+  title="Tide Times for Fishing: 7-Day Tide Chart by ZIP Code"
+  description="Enter a ZIP code for high and low tide times at the nearest NOAA station for the next 7 days, with a tide chart and a moon fishing rating for each day."
+>
+  <BobberSymbol />
+  <div class="wrap tt-page">
+    <h1>Tide times</h1>
+    <p class="lede">
+      Enter a ZIP code to see the high and low tides for the next 7 days at the nearest NOAA tide station, with a moon
+      fishing rating for each day.
+    </p>
+
+    <div class="tide-tool" data-tides>
+      <div class="tide-search">
+        <ZipForm button="Show tides" />
+        <p class="small muted">Your ZIP code stays in your browser. NOAA only sees which tide station you're looking at.</p>
+      </div>
+      <div data-tide-result aria-live="polite"></div>
+      <script type="application/json" data-config set:html={JSON.stringify(config)} />
+    </div>
+
+    <div class="tt-prose">
+      <h2>How to fish the tides</h2>
+      <p>
+        In saltwater, moving water is what gets fish feeding. Current sweeps shrimp and baitfish past points, oyster bars,
+        dock pilings and creek mouths, and redfish, trout, snook, flounder and stripers set up to ambush them.
+      </p>
+      <ul>
+        <li><strong>Fish the moving tide.</strong> The hours between high and low (and back) usually beat the slack water right at the turn.</li>
+        <li><strong>Falling tide:</strong> bait gets pulled out of the marsh grass and creeks. Fish creek mouths, drains and the edges of flats.</li>
+        <li><strong>Rising tide:</strong> fish push up onto flats and into the grass to feed. Work shorelines and shallow edges.</li>
+        <li>
+          <strong>Spring tides</strong> around the new and full moon have the biggest range and strongest current.
+          <strong>Neap tides</strong> around the quarter moons move less water. That's part of why the <a href="/best-fishing-times/">best fishing days calendar</a> rates new and full moon days highest.
+        </li>
+      </ul>
+
+      <h2>Reading the numbers</h2>
+      <p>
+        Heights are in feet above "mean lower low water," NOAA's average of the lowest daily tide. A minus number means the
+        water will drop below that usual low. Very low tides are great for spotting oyster bars and holes you can fish
+        later, and also the easiest time to run a boat aground.
+      </p>
+      <p>
+        These are NOAA predictions. Strong wind, a passing front or high pressure can push the actual water level a foot or
+        more away from the forecast, so trust what you see at the water. Times are shown in your device's time zone.
+      </p>
+
+      <h2>Start here</h2>
+      <ul>
+        <li><a href="/inshore-saltwater-fishing-for-beginners/">Inshore saltwater fishing for beginners</a></li>
+        <li><a href="/how-to-fish-a-popping-cork/">How to fish a popping cork</a></li>
+        <li><a href="/best-fishing-times/">Best fishing days by the moon</a></li>
+      </ul>
+      <p class="small muted">
+        Tide predictions: <a href="https://tidesandcurrents.noaa.gov/" rel="noopener" target="_blank">NOAA Tides &amp; Currents</a>.
+        Not for navigation.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/tide-times';
+</script>
+
+<style>
+  .tt-page {
+    padding-top: clamp(2rem, 6vw, 3.5rem);
+  }
+  .lede {
+    font-size: 1.22rem;
+    max-width: 60ch;
+    margin: 1rem 0 0;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .tt-prose {
+    max-width: var(--measure);
+    margin-top: 3rem;
+  }
+  .tt-prose h2 {
+    margin: 2.4rem 0 0.8rem;
+  }
+  .tt-prose ul {
+    padding-left: 1.4rem;
+  }
+  .tt-prose li {
+    margin-bottom: 0.45em;
+  }
+</style>

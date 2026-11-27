@@ -14,6 +14,9 @@ Fishing how-tos and gear guides for patrioticangler.com, built with [Astro](http
 | Fishing-type pages (bass, ice, inshore...) | `HUBS` in `src/config.ts`; a post joins one with `hubs: ["bass"]` in its frontmatter |
 | Weekly post plan | `research/post-queue.md` (topics in order) and `research/weekly-post-runbook.md` (steps the weekly task follows) |
 | Post checker | `python3 scripts/lint-posts.py . [slug]` |
+| Best Fishing Times (moon calendar) | `src/pages/best-fishing-times/`, logic in `src/lib/moon.ts` (ratings, shared with the browser) and `src/lib/moon-phases.ts` (phase times, build only). Month pages run from Nov 2026 to 24 months past the build date |
+| Tide Times | `src/pages/tide-times/`, browser code in `src/scripts/tide-times.ts`; ZIP, NOAA and sun/moon helpers in `src/lib/local.ts` |
+| ZIP and tide station data | Built into `/data/zip/*.json` (Census 2025 ZCTA, via `us-zip-centroids`) and `/data/tide-stations.json` (NOAA, fetched at build; empty if NOAA is down, then the browser asks NOAA) |
 
 ## Products and the Made in USA stamp
 
