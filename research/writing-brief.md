@@ -109,6 +109,7 @@ New posts are added weekly: see `research/weekly-post-runbook.md` and
 - fishing-gifts-for-beginners
 - american-made-fishing-gifts
 - winter-bass-fishing
+- sheepshead-fishing-for-beginners
 
 ## Regulations
 Saltwater and salmon fishing are heavily regulated, and the rules change often. Never state a
